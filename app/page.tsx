@@ -13,6 +13,15 @@ interface WeatherData {
   total_rain: number;
 }
 
+interface RawWeatherData {
+  weather_data: string;
+  avg_temp: string | number;
+  max_temp: string | number;
+  min_temp: string | number;
+  avg_humidity: string | number;
+  total_rain: string | number;
+}
+
 export default function Dashboard() {
   const [data, setData] = useState<WeatherData[]>([]);
   const [loading, setLoading] = useState(true);
@@ -22,7 +31,7 @@ export default function Dashboard() {
       .then(res => res.json())
       .then(data => {
         // Convert string values to numbers
-        const transformedData = data.map((item: any) => ({
+        const transformedData = data.map((item: RawWeatherData) => ({
           ...item,
           avg_temp: Number(item.avg_temp),
           max_temp: Number(item.max_temp),
